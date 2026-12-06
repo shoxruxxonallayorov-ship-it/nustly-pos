@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from "react-router-dom";
 
 function RegistrationScreen(props) {
     return (
@@ -18,12 +19,12 @@ function RegistrationScreen(props) {
                            placeholder="Phone number"/>
                     <input className={"w-100 h-11 border-0 px-4 bg-gray-200"} type="password" name="createpassword"
                            placeholder="Create Password"/>
-                    <button className={"w-100 h-11 bg-amber-500 font-bold flex flex-row items-center justify-start px-5"}>Sign Jp
-                    </button>
+                    <Link to={"/resetpassword"} className={"w-100 h-11 bg-amber-500 font-bold flex flex-row items-center justify-start px-5"}>Sign Up
+                    </Link>
                 </form>
                 <span className={"w-100 flex flex-row items-center justify-start gap-3 mt-4"}>
-                            <p>You have an account ?</p><a href="sdddsd"
-                                                             className={"text-sm font-bold text-blue-500"}>Login</a>
+                            <p>You have an account ?</p><Link to={"/login"} href="sdddsd"
+                                                             className={"text-sm font-bold text-blue-500"}>Login</Link>
                         </span>
             </div>
 

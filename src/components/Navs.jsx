@@ -2,16 +2,12 @@ import React from 'react';
 import SearchIcon from "./icons/SearchIcon";
 import NotifyIcon from "./icons/NotifyIcon";
 import ArrowDownIcon from "./icons/ArrowDownIcon";
-import {Link, NavLink} from "react-router";
+import { NavLink } from "react-router-dom";
 
 const navItems = [
     {
         title: "Home",
-        link: "/",
-    },
-    {
-        title: "Orders",
-        link: "/orders",
+        link: "/home",
     },
     {
         title: "Customers",
@@ -78,8 +74,13 @@ function Navs({handleNewOrderAlert}) {
                     </li>
                 })}
                 <li className={"flex flex-row  items-center justify-center"}>
-                    <button onClick={() => handleShowNewOrderAlert()} href=""
-                            className={"font-medium text-black px-5 py-3 bg-amber-400"}>New Order
+                    <button
+                        onClick={() => handleShowNewOrderAlert()}
+                        className="font-medium text-black px-5 py-3 bg-blue-400
+               transition-all duration-250 ease-out
+               hover:scale-110 hover:translate-y-1
+               hover:bg-purple-500 rounded-xl shadow-md hover:shadow-xl">
+                        New Order
                     </button>
                 </li>
             </ul>

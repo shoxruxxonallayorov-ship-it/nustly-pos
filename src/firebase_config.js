@@ -22,4 +22,6 @@ const app = initializeApp(firebaseConfig);
 const firebaseCloudFirestoreDB = getFirestore(app);
 const analytics = getAnalytics(app);
 
+console.log(app)
+
 export  {firebaseCloudFirestoreDB, analytics};

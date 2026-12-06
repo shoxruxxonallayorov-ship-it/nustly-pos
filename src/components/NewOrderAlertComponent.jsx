@@ -1,90 +1,89 @@
-    import React, {useState} from 'react';
-import DinningIcon from "./icons/DinningIcon";
-import TakeAwayIcon from "./icons/TakeAwayIcon";
-import OrderTypeRadio from "./OrderTypeRadio";
+import React, {useState} from "react";
 import OrderTypeRadioGroup from "./OrderTypeRadioGroup";
-import {Link, useNavigate} from "react-router";
+import {useNavigate} from "react-router";
+import {clearCart} from "../cartService";
+
+const ORDER_OPTIONS = [
+    {label: "Dine In", value: "dine_in"},
+    {label: "Take Away", value: "take_away"},
+];
 
 function NewOrderAlertComponent({isShowNewOrderAlert, hideNewOrderAlert}) {
-    const [isDelivery, setIsDelivery] = useState(false);
     const [orderType, setOrderType] = useState("");
-
+    const [isDelivery, setIsDelivery] = useState(false);
     const navigate = useNavigate();
 
-    const handleNextPageLink = () => {
-        // 1. Side-effect (allowed in event handler)
-        handleHideNewOrderAlert();
-        // 2. Deterministic route resolution
-        let next = "/";
+    const canDeliver = orderType === "take_away";
+
+    function resetAndClose() {
+        setOrderType("");
+        setIsDelivery(false);
+        hideNewOrderAlert();
+    }
+
+    function handleChangeOrderType(value) {
+        setOrderType(value);
+        if (value !== "take_away") setIsDelivery(false);
+    }
+
+    async function handleNext() {
+        if (!orderType) return;
+
+        let next;
         if (orderType === "dine_in") next = "/dine-in";
-        else if (isDelivery) next = "/delivery";
-        else if (orderType === "take_away") next = "/take-away";
-        // 3. Navigate
+        else next = isDelivery ? "/delivery" : "/take-away";
+
+        await clearCart();   // yangi buyurtma bo'sh savatdan boshlanadi
+        resetAndClose();
         navigate(next);
-    };
-
-
-    function handleHideNewOrderAlert() {
-        hideNewOrderAlert()
     }
 
-    function showNewOrderAlert() {
-        console.log(`showNewOrderAlert ${isShowNewOrderAlert}`);
-        return isShowNewOrderAlert ? "flex" : "hidden";
-    }
-
-    function handleCheckDelivery() {
-        if (orderType === "take_away") {
-            setIsDelivery(!isDelivery);
-        }
-        console.log(isDelivery);
-    }
-
-    function handleSetOrderType({handleOrderType}) {
-        setOrderType(handleOrderType);
-        console.log(handleOrderType);
-    }
-
-    function handleCheckOrderType() {
-        console.log(orderType)
-        if (orderType === "dine_in" || orderType === "take_away") {
-            return "bg-orange-500 transition text-black border-none";
-        } else {
-            return "bg-white transition text-orange-400 border-2 border-gray-400";
-        }
-    }
-
-    function setDeliveryCheckBtnStyle() {
-        console.log(isDelivery);
-        if (isDelivery) {
-            return "bg-orange-100 transition  text-black border-orange-300";
-        } else {
-            return "bg-white transition  text-black ";
-        }
-    }
+    if (!isShowNewOrderAlert) return null;
 
     return (
         <div
-            className={`${showNewOrderAlert()} w-full h-screen bg-gray-900/50 absolute z-20 top-0 left-0  justify-center items-center`}>
-            <form className="flex flex-col items-start justify-start h-auto w-1/4 bg-white p-6 gap-3">
+            className="fixed inset-0 z-20 flex justify-center items-center bg-gray-900/50"
+            onClick={resetAndClose}>
+            <form
+                className="flex flex-col items-start justify-start h-auto w-1/4 bg-white p-6 gap-3"
+                onClick={(e) => e.stopPropagation()}
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    handleNext();
+                }}>
                 <OrderTypeRadioGroup
-                    options={[
-                        {label: "Dine In", value: "dine_in"},
-                        {label: "Take Away", value: "take_away"},
-                    ]}
+                    options={ORDER_OPTIONS}
                     value={orderType}
-                    onChange={(e) => handleSetOrderType({handleOrderType: e.target.value})}
+                    onChange={(e) => handleChangeOrderType(e.target.value)}
                 />
-                <div onClick={handleCheckDelivery}
-                     className={`has-checked:border-orange-300 has-checked:bg-orange-100 flex flex-row w-full justify-between items-center border-2 border-gray-200  h-15 px-5 cursor-pointer ${setDeliveryCheckBtnStyle()}`}>
-                    <h3 className={"text-xl"}>Delivery</h3>
-                </div>
-                <div className={"flex flex-row gap-3 items-center w-full mt-4"}>
-                    <button onClick={() => handleHideNewOrderAlert()}
-                            className={"w-1/2 h-15 text-orange-400 border-2 border-gray-400 text-lg font-bold"}>Cancel
+
+                <button
+                    type="button"
+                    disabled={!canDeliver}
+                    aria-pressed={isDelivery}
+                    onClick={() => setIsDelivery((prev) => !prev)}
+                    className={`flex flex-row w-full justify-between items-center border-2 h-14 px-5 text-xl text-black transition
+                        ${isDelivery ? "bg-orange-100 border-orange-300" : "bg-white border-gray-200"}
+                        ${canDeliver ? "cursor-pointer" : "opacity-50 cursor-not-allowed"}`}>
+                    Delivery
+                </button>
+
+                <div className="flex flex-row gap-3 items-center w-full mt-4">
+                    <button
+                        type="button"
+                        onClick={resetAndClose}
+                        className="w-1/2 h-14 text-orange-400 border-2 border-gray-400 text-lg font-bold">
+                        Cancel
                     </button>
-                    <button onClick={handleNextPageLink}
-                          className={`w-1/2 h-15 flex items-center justify-center text-lg font-bold ${handleCheckOrderType()}`}>Next</button>
+                    <button
+                        type="submit"
+                        disabled={!orderType}
+                        className={`w-1/2 h-14 flex items-center justify-center text-lg font-bold transition
+                            ${orderType
+                            ? "bg-orange-500 text-black"
+                            : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}>
+                        Next
+                    </button>
                 </div>
             </form>
         </div>

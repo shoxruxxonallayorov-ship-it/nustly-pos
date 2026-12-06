@@ -1,6 +1,7 @@
 import React from 'react';
+import {Link} from "react-router-dom";
 
-function VerificationScreen(props) {
+function    VerificationScreen(props) {
     return (
         <section
             className="flex flex-col items-center justify-center w-full h-[calc(100vh-60px)] max-w-screen bg-white">
@@ -20,9 +21,9 @@ function VerificationScreen(props) {
                         <input className={"w-1/4 h-11 border-0 px-4 bg-gray-200"} type="phone" name="number"/>
                         <input className={"w-1/4 h-11 border-0 px-4 bg-gray-200"} type="phone" name="number"/>
                     </div>
-                    <button
+                    <Link to={"/home"}
                         className={"w-75 h-11 bg-amber-500 font-bold flex flex-row items-center justify-start px-5"}>Next
-                    </button>
+                    </Link>
                 </form>
                 <span className={"w-75 flex flex-row items-center justify-end gap-3 mt-4"}>
                          <a href="sdddsd" className={"text-sm"}>Send the code again</a>

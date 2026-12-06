@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from "react-router-dom";
 
 function PinCodeScreen(props) {
     return (
@@ -15,8 +16,8 @@ function PinCodeScreen(props) {
                     <input className={"w-100 h-11 border-0 px-4 bg-gray-200"} type="number" name="pincode"
                            placeholder="Create Your Pin"/>
 
-                    <button className={"w-100 h-11 bg-amber-500 flex flex-row items-center justify-start px-5 font-bold"}>Set now
-                    </button>
+                    <Link to={"/verification"} className={"w-100 h-11 bg-amber-500 flex flex-row items-center justify-start px-5 font-bold"}>Set now
+                    </Link>
                 </form>
             </div>
 

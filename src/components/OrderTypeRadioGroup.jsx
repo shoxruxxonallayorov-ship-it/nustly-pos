@@ -6,7 +6,7 @@ function OrderTypeRadioGroup({options, value, onChange}) {
     return (
         <div className={"flex flex-col w-full gap-2"}>
             {options.map((item, index) => (
-                <label
+                <label key={item.value}
                     className={"has-checked:border-orange-300 has-checked:bg-orange-100 flex flex-row w-full justify-between items-center border-2 border-gray-200  h-15 px-5 cursor-pointer"}>
             <span className={"flex flex-row justify-start gap-3 items-center w-1/2"}>
                 {

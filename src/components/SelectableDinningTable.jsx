@@ -28,7 +28,7 @@ function DinningTable({number, status, chairsCount = 8, selectTable}) {
         }
     }
     const width = chairsCount === 10 && chairsCount !== 2 ? "w-60" : "w-30";
-    return <div onDoubleClick={handleClick}
+    return <div onClick={handleClick} /* O'ZGARDI: onDoubleClick edi */
                 className={`h-30 ${width} ${tBgColor()} rounded-md flex flex-col items-center justify-center`}><h1
         className={"font-bold text-black text-2xl"}>{number}</h1></div>;
 }
